@@ -1,0 +1,77 @@
+{
+  "name": "@crawlclick/sdk",
+  "version": "0.1.0",
+  "description": "CrawlClick integration SDK: partner decisions and Ed25519 receipts, conversion postbacks, AI crawler verification (registry, IP ranges, reverse DNS, Web Bot Auth) and the publisher integration check.",
+  "license": "Apache-2.0",
+  "author": "CrawlClick",
+  "homepage": "https://docs.crawlclick.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crawlclick/crawlclick-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crawlclick/crawlclick-js/issues"
+  },
+  "keywords": [
+    "crawlclick",
+    "ai-crawlers",
+    "web-bot-auth",
+    "gptbot",
+    "crawler-verification",
+    "ed25519",
+    "sponsored",
+    "ai-search"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./partner": {
+      "types": "./dist/partner.d.ts",
+      "import": "./dist/partner.js"
+    },
+    "./conversions": {
+      "types": "./dist/conversions.d.ts",
+      "import": "./dist/conversions.js"
+    },
+    "./publisher": {
+      "types": "./dist/publisher.d.ts",
+      "import": "./dist/publisher.js"
+    },
+    "./verify": {
+      "types": "./dist/verify/index.d.ts",
+      "import": "./dist/verify/index.js"
+    },
+    "./backend": {
+      "types": "./dist/backend.d.ts",
+      "import": "./dist/backend.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "npm run build && tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build && rm -rf .test-build && tsc -p tsconfig.json",
+    "test": "node --test \".test-build/test/**/*.test.js\"",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
