@@ -7,6 +7,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `ConversionsClient.report` waits at least as long as `Retry-After` before retrying, like the Python SDK (#15).
 - Use Node.js to clean build and test output so installing the SDK from GitHub works on Windows without Unix tools (#6).
 
 ## [0.1.0] — 2026-12-13
