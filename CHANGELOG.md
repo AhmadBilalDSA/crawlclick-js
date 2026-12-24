@@ -8,6 +8,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - `parseRegistry` fills in missing optional agent fields, so `matchSignatureAgent` no longer throws on a registry entry without `signature_agent` (#19).
+- `integrationCheck` and `normaliseHost` throw `IntegrationCheckError` for an invalid site instead of a bare `TypeError` (#18).
 - Use Node.js to clean build and test output so installing the SDK from GitHub works on Windows without Unix tools (#6).
 
 ## [0.1.0] — 2026-12-13
